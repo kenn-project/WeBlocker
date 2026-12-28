@@ -5,20 +5,10 @@ foreach ($file in $commandFiles) {
     catch { Write-Error "Gagal Memuat Fungsi Dari $($file.FullName)" }
 }
 
-
 # Connect to storage
-. "$PSScriptRoot\Storage.ps1"
-
-
-# information function
-function weblocker-refresh {
-    Import-Module WeBlocker -Force -DisableNameChecking 
-}
-Set-Alias -Name wbr -Value weblocker-refresh
-
+. (Join-Path $PSScriptRoot 'Storage.ps1')
 
 # Export All Command Function
-Export-ModuleMember -Function weblocker-refresh -Alias wbr
 Export-ModuleMember -Function weblocker-start -Alias wbs
 Export-ModuleMember -Function weblocker-update -Alias wbu
 Export-ModuleMember -Function weblocker-get -Alias wbg

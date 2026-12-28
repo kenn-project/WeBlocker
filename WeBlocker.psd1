@@ -3,14 +3,13 @@
 
     PowerShellVersion = '7.0'
     
-    Description = 'Just Use Other Software Bro...'
+    Description = 'Simple CLI App To Block Web Title Or Even Search Query.'
     
-    Author = 'Kenn'
+    Author = 'Moehammad Keanu Alfarel'
 
-    ModuleVersion = '0.1.0'
+    ModuleVersion = '0.1.1'
 
     FunctionsToExport = @(
-        'weblocker-refresh',
         'weblocker-add',
         'weblocker-del',
         'weblocker-update',
@@ -19,7 +18,6 @@
     )
 
     AliasesToExport = @(
-        "wbr",
         "wba",
         "wbd",
         "wbu",
@@ -33,8 +31,15 @@
     
     PrivateData = @{
         PSData = @{
-            Tags = @('CLI', 'WeBlocker', 'PowerShell')
+            Tags = @('CLI', 'PowerShell', 'Web', 'Blocker')
             ProjectUri = 'https://github.com/kenn-project/WeBlocker'
+            ReleaseNotes = @'
+v0.1.1 (2026-12-28)
+- Added README documentation, instalation step, and command FAQs
+- Linked to public github repository
+- Added multirows update and delete
+- Deleted weblocker-restart command
+'@  
         }
     }
 

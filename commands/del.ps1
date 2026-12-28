@@ -1,26 +1,12 @@
 function weblocker-del {
     [CmdletBinding()]
     param(
-        [ValidateScript({
-                if ([string]::IsNullOrWhiteSpace($_)) {
-                    throw 'Judul Website Tidak Boleh Kosong (examples: "" | " ").'
-                }
-                return $true
-            })]
-        [string]$Title,
-
-        [ValidateScript({
-                $ParsedDate = [DateTime]::MinValue
-                if (-not [DateTime]::TryParseExact($_, "yyyy-MM-dd", [cultureinfo]::InvariantCulture, "None", [ref]$ParsedDate)) {
-                    throw 'Format Tanggal Tidak Valid. Gunakan "YYYY-MM-DD" (example: 2026-12-21)'
-                }
-                return $true
-            })]
-        [string]$Date
+        [string[]]$Titles,
+        [string[]]$Dates
     )
 
-    $UseTitle = $PSBoundParameters.ContainsKey('Title')
-    $UseDate = $PSBoundParameters.ContainsKey('Date')
+    $UseTitle = $PSBoundParameters.ContainsKey('Titles')
+    $UseDate = $PSBoundParameters.ContainsKey('Dates')
 
     if (-not $UseTitle -and -not $UseDate) {
         Write-Host "`nYou must specify either -Title or -Date.`n" -ForegroundColor Red
@@ -32,31 +18,20 @@ function weblocker-del {
     Create-Title-Storage
 
     $AllRows = @(import-csv -Path $script:StorageTitlePath)
-    [int]$BeforeDelete = $AllRows.Count
+    $BeforeDelete = $AllRows.Count
 
     $RemainingRows = @(
-        if ($UseTitle -and $UseDate) {
-            $AllRows | Where-Object { $_.title -ne $Title -and $_.created_at -ne $Date }
-    
-        }
-        elseif ($UseTitle) {
-            $AllRows | Where-Object { $_.title -ne $Title }
-    
-        }
-        elseif ($UseDate) {
-            $AllRows | Where-Object { $_.created_at -ne $Date }
-        }
+        if ($UseTitle) { $AllRows | Where-Object { $_.title -notin $Titles} }
+        if ($UseDate) { $AllRows | Where-Object { $_.created_at -notin $Dates } }
     )
 
-    if ($RemainingRows.Count -gt 0) {
-        $RemainingRows | Export-Csv -Path $script:StorageTitlePath
-    }
-    else {
-        "title,created_at" | Set-Content -Path $script:StorageTitlePath
-    }
+    Write-Debug "$($RemainingRows.Count)"
 
-    [int]$AfterDelete = $RemainingRows.Count
-    [int]$FinalCount = $BeforeDelete - $AfterDelete
+    if ($RemainingRows.Count -gt 0) { $RemainingRows | Export-Csv -Path $script:StorageTitlePath }
+    else { "title,created_at" | Set-Content -Path $script:StorageTitlePath }
+
+    $AfterDelete = $RemainingRows.Count
+    $FinalCount = $BeforeDelete - $AfterDelete
 
     Write-Host "`nBefore Deleting: $BeforeDelete Rows"
     Write-Host "After Deleting: $AfterDelete Rows"

@@ -1,5 +1,4 @@
 function weblocker-add {
-
     param(
         [Parameter(Mandatory)]
         [string[]]$Titles
@@ -27,9 +26,10 @@ function weblocker-add {
 
         $NewData | Export-Csv -Path $script:StorageTitlePath -Append
 
-        Write-Host "`nNew Row Added Successfully"
-        write-host "Title: $Title"
-        write-host "Created At: $CurrentDate`n"
+        Write-Host "`nNew Row Added Successfully" -ForegroundColor Green
+        write-host "Title: $Title" -ForegroundColor Green
+        write-host "Created At: $CurrentDate" -ForegroundColor Green
+        Write-Host "Check It For Your Self >>> $script:StorageTitlePath`n" -ForegroundColor Yellow
     }
 }
 
