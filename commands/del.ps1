@@ -1,12 +1,12 @@
 function weblocker-del {
     [CmdletBinding()]
     param(
-        [string[]]$Titles,
-        [string[]]$Dates
+        [string[]]$titles,
+        [string[]]$dates
     )
 
-    $UseTitle = $PSBoundParameters.ContainsKey('Titles')
-    $UseDate = $PSBoundParameters.ContainsKey('Dates')
+    $UseTitle = $PSBoundParameters.ContainsKey('titles')
+    $UseDate = $PSBoundParameters.ContainsKey('dates')
 
     if (-not $UseTitle -and -not $UseDate) {
         Write-Host "`nYou must specify either -Title or -Date.`n" -ForegroundColor Red
@@ -16,25 +16,32 @@ function weblocker-del {
     $moduleRoot = Split-Path -Path $PSScriptRoot -Parent
     . (Join-Path $moduleRoot 'Storage.ps1')
     Create-Title-Storage
+    Write-Verbose "Connected To Storage Helper File '$(Join-Path $moduleRoot 'Storage.ps1')'"
 
     $AllRows = @(import-csv -Path $script:StorageTitlePath)
     $BeforeDelete = $AllRows.Count
+    Write-Verbose "Imported All Rows From '$script:StorageTitlePath'"
 
-    $RemainingRows = @(
-        if ($UseTitle) { $AllRows | Where-Object { $_.title -notin $Titles} }
-        if ($UseDate) { $AllRows | Where-Object { $_.created_at -notin $Dates } }
-    )
+    $titlePattern = if($titles) { 
+        ($titles | ForEach-Object { [regex]::Escape($_) }) -join "|"
+        Write-Verbose "Turn titles Array Into Regex String '$titlePattern' For -match Searching"
+    }
+    $datePattern = if ($dates) { 
+        ($dates | ForEach-Object { [regex]::Escape($_) }) -join "|" 
+        Write-Verbose "Turn dates Array Into Regex String '$datePattern' For -match Searching"
+    }
 
-    Write-Debug "$($RemainingRows.Count)"
-
-    if ($RemainingRows.Count -gt 0) { $RemainingRows | Export-Csv -Path $script:StorageTitlePath }
-    else { "title,created_at" | Set-Content -Path $script:StorageTitlePath }
+    $RemainingRows = $AllRows | Where-Object {
+        ($titles -and $_.title -notmatch $titlePattern) -or 
+        ($dates -and $_.created_at -notmatch $datePattern)       
+    }
+    Write-Verbose "Filtered All Rows And Only Took That Does Not Match The Pattern"
 
     $AfterDelete = $RemainingRows.Count
-    $FinalCount = $BeforeDelete - $AfterDelete
+    if ($AfterDelete -gt 0) { $RemainingRows | Export-Csv -Path $script:StorageTitlePath }
+    else { "title,created_at" | Set-Content -Path $script:StorageTitlePath }
 
-    Write-Host "`nBefore Deleting: $BeforeDelete Rows"
-    Write-Host "After Deleting: $AfterDelete Rows"
-    Write-Host "Deleted Count: $FinalCount Rows`n"
+    $FinalCount = $BeforeDelete - $AfterDelete
+    Write-Host "SUCCES: Deleted Total $FinalCount Rows Out Of $BeforeDelete Rows" -ForegroundColor Green
 }
 Set-Alias -Name wbd -Value weblocker-del

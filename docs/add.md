@@ -1,4 +1,4 @@
-## MAIN COMMAND: weblocker-add [-Titles] <"Youtube","Tiktok">
+## MAIN COMMAND: weblocker-add [-titles] <Youtube,Tiktok>
 
 
 ## WHAT IT DOES

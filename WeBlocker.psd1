@@ -7,7 +7,7 @@
     
     Author = 'Moehammad Keanu Alfarel'
 
-    ModuleVersion = '0.1.1'
+    ModuleVersion = '0.2.0'
 
     FunctionsToExport = @(
         'weblocker-add',
@@ -33,13 +33,15 @@
         PSData = @{
             Tags = @('CLI', 'PowerShell', 'Web', 'Blocker')
             ProjectUri = 'https://github.com/kenn-project/WeBlocker'
+            LicenseUri = 'https://github.com/kenn-project/WeBlocker/blob/simple/LICENSE'
             ReleaseNotes = @'
-v0.1.1 (2026-12-28)
-- Added README documentation, instalation step, and command FAQs
-- Linked to public github repository
-- Added multirows update and delete
-- Deleted weblocker-restart command
-'@  
+v0.2.0 (2026-12-28 - 2026-12-29)
+- Added MIT LICENSE and linked LicenseUri on PowerShell Gallery
+- Changed Some command flag format to all lower for one word flag.
+- Update how `weblocker-start` Match Title So Case Like Block `Youtube` Doesn't Block `Youtube Music`
+- Set `created_at` colum format from `yyyy-MM-dd` to `yyyy-MM-dd HH:mm:ss`
+- Set new documentation for every command
+'@
         }
     }
 

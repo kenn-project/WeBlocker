@@ -1,4 +1,4 @@
-## COMMAND: weblocker-del [-Title] <"Youtube"> | [-Date] <"YYYY-MM-DD">
+## COMMAND: weblocker-del [-titles] <Youtube,Pinterset> | [-dates] <yyyy-MM-dd HH:ss, yyyy-MM-dd>
 
 
 ## WHAT IT DOES

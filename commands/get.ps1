@@ -1,35 +1,41 @@
 function weblocker-get {
+    [CmdletBinding(DefaultParameterSetName = "all")]
     param(
-        [switch]$All,
-        [string]$Title,
-        [string]$Date
+        [parameter(ParameterSetName="all")]
+        [switch]$all,
+
+        [parameter(ParameterSetName="filter")]
+        [string[]]$titles,
+        [parameter(ParameterSetName="filter")]
+        [string[]]$dates
     )
 
-    if (
-        -not $PSBoundParameters.ContainsKey('All') -and 
-        -not $PSBoundParameters.ContainsKey('Title') -and
-        -not $PSBoundParameters.ContainsKey('Date')
-    ) {
-        Write-Host "`nYou must specify -All, -Title, or -Date.`n" -ForegroundColor Red
+    if (-not $all -and -not $titles -and -not $dates) {
+        Write-Host "WARNING: You must specify -all, -titles, or -dates." -ForegroundColor DarkYellow
         return
     }
 
     $moduleRoot = Split-Path -Path $PSScriptRoot -Parent
     . (Join-Path $moduleRoot 'Storage.ps1')
     Create-Title-Storage
+    Write-Verbose "Connected To Storage Helper File At '$(Join-Path $moduleRoot 'Storage.ps1')'"
 
-    $FirstFlag = $PSBoundParameters.Keys | Select-Object -First 1
-    $Results = switch ($FirstFlag) {
-        "All" { Import-Csv -Path $script:StorageTitlePath }
-        "Title" { Import-Csv -Path $script:StorageTitlePath | Where-Object { $_.title -eq $Title } }
-        "Date" { Import-Csv -Path $script:StorageTitlePath | Where-Object { $_.created_at -eq $Date } }
-    }
+    $Results = Import-Csv -Path $script:StorageTitlePath
+    Write-Verbose "Imported All Rows From '$script:StorageTitlePath'"
 
-    if ($Results) {
-        $Results | Format-Table -AutoSize -Wrap
+    if (-not $all) {
+        $datePattern = if ($dates) { ($dates | ForEach-Object { [regex]::Escape($_) }) -join "|" }
+        $titlePattern = if ($titles) { ($titles | ForEach-Object { [regex]::Escape($_) }) -join "|" }
+        Write-Verbose "Turn Titles Or Dates Array Into Regex String For -nomatch Searching"
+        
+        $Results = $Results | Where-Object {
+            ($titles -and $_.title -match $titlePattern) -or
+            ($dates -and $_.created_at -match $datePattern)
+        }
+        Write-Verbose "Filtered All Imported Row Acording To Titles Or Dates Regex"
     }
-    else {
-        Write-Host "`nNo matching records found.`n" -ForegroundColor Yellow
-    }
+    
+    if ($Results) { $Results | Format-Table -AutoSize -Wrap }
+    else { Write-Host "WARNING: No Matching Records Found In '$script:StorageTitlePath'" -ForegroundColor DarkYellow }
 }
 Set-Alias -Name wbg -Value weblocker-get

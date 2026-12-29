@@ -2,17 +2,27 @@
 
 All notable changes to **WeBlocker** will be documented in this file.
 
+## - 2026-12-29
+### Changed
+- Some command flag format to all lower for one word flag.
+- Update how `weblocker-start` Match Title So Case Like Block `Youtube` Doesn't Block `Youtube Music`
+- Set `created_at` colum format from `yyyy-MM-dd` to `yyyy-MM-dd HH:mm:ss`
+- Set new documentation for every command
+
+---
+
 ## - 2026-12-28
 ### Added
 - Added complete `README.md` with terminal (`Install-Module`) and manual/GUI installation guides.
 - Added command usage examples and FAQs for `add`, `del`, `get`, `update`, `start`, and `refresh`.
 - Added `ProjectUri` linking directly to the public GitHub repository.
 - Added multirows update and delete
+- Added MIT LICENSE and linked LicenseUri on Github and PowerShell Gallery
 
 ### Changed
 - Set `CompatiblePSEditions` to `@('Core')` to match `PowerShellVersion = '7.0'`.
 - Stored blocklist CSV data in `$HOME\.weblocker` so user blocklists stay safe across module updates.
-- Deleted `weblocker-restart` and `wbr` command
+- Deleted `weblocker-restart` and `wbr` command.
 
 ---
 

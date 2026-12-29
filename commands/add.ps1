@@ -1,35 +1,31 @@
 function weblocker-add {
     param(
         [Parameter(Mandatory)]
-        [string[]]$Titles
+        [string[]]$titles
     )
 
     $moduleRoot = Split-Path -Path $PSScriptRoot -Parent
     . (Join-Path $moduleRoot 'Storage.ps1')
     Create-Title-Storage
+    Write-Verbose "Connected To Storage Helper File '$(Join-Path $moduleRoot 'Storage.ps1')'"
 
-    foreach ($Title in $Titles) {
+    foreach ($Title in $titles) {
         $DuplicateItems = (Import-Csv -Path $script:StorageTitlePath).title | Where-Object { $_ -eq $Title }
-    
+        Write-Verbose "Imported All Duplicate Item From '$script:StorageTitlePath'"
+
         if ($DuplicateItems.Count -gt 0) {
-            Write-Host "`nYou Already Add '$Title' Web Title To The Storage." -ForegroundColor Red
-            Write-Host "Check It For Your Self >>> $script:StorageTitlePath`n" -ForegroundColor Yellow
+            Write-Host "`nWARNING: You Already Add '$Title' Title To The '$script:StorageTitlePath'." -ForegroundColor DarkYellow
             continue
         }
-
-        $CurrentDate = Get-Date -Format "yyyy-MM-dd"
-
+        Write-Verbose "Validated New Title From Duplicate"
+        
+        $CurrentDate = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
         $NewData = [PSCustomObject]@{
             title      = $Title
             created_at = $CurrentDate
         }
-
         $NewData | Export-Csv -Path $script:StorageTitlePath -Append
-
-        Write-Host "`nNew Row Added Successfully" -ForegroundColor Green
-        write-host "Title: $Title" -ForegroundColor Green
-        write-host "Created At: $CurrentDate" -ForegroundColor Green
-        Write-Host "Check It For Your Self >>> $script:StorageTitlePath`n" -ForegroundColor Yellow
+        Write-Host "SUCCESS: New Row Added To The '$script:StorageTitlePath'" -ForegroundColor Green
     }
 }
 

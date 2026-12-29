@@ -1,12 +1,12 @@
 # WeBlocker
 
-A lightweight PowerShell 7+ CLI tool that monitors your active browser tabs and automatically closes distracting websites on your blocklist.
+A lightweight PowerShell 7+ CLI tool that monitors your active browser tabs and automatically closes distracting websites or even queries on your blocklist.
 
 ---
 
 ## Requirements
 
-- **PowerShell 7.0 or higher (`pwsh`)** — [Download PowerShell 7](https://microsoft.com)
+- **PowerShell 7.0 or higher (`pwsh`)** — [Download PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows?view=powershell-7.6)
 - **Windows OS** (uses `WScript.Shell` to send `Ctrl + W` to active browser windows)
 
 ---
@@ -63,28 +63,28 @@ A lightweight PowerShell 7+ CLI tool that monitors your active browser tabs and 
 Pass one or more keywords that appear in the browser tab's title:
 ```powershell
 # Add a single site
-weblocker-add -Titles "TikTok"
+weblocker-add -titles "TikTok", "Instagram"
 
 # Add multiple sites at once using the alias
-wba -Titles "TikTok", "Instagram", "YouTube"
+wba -titles "TikTok", "Instagram", "YouTube"
 ```
 
 ### 2. View your blocklist (`weblocker-get` / `wbg`)
 ```powershell
 # Show all blocked sites
-weblocker-get -All
+weblocker-get -all
 
-# Filter by title or date (YYYY-MM-DD)
-wbg -Title "TikTok"
-wbg -Date "2026-12-27"
+# Filter by titles or dates (YYYY-MM-DD)
+wbg -titles "TikTok", "Youtube"
+wbg -dates "2026-12-27", "2026-12-29"
 ```
 
 ### 3. Start blocking distracting tabs (`weblocker-start` / `wbs`)
 Pass the browser process names you use (`chrome`, `msedge`, `brave`, `firefox`):
 ```powershell
-weblocker-start -Browsers chrome,msedge
+weblocker-start -browsers chrome,msedge
 # Or using the alias:
-wbs -Browsers chrome
+wbs -browsers chrome
 ```
 Keep the terminal window open while you work. Whenever an active browser tab matches a title in your blocklist, WeBlocker automatically sends `Ctrl + W` to close it.
 
@@ -94,6 +94,6 @@ Keep the terminal window open while you work. Whenever an active browser tab mat
 weblocker-update -TargetTitle "TikTok" -NewTitle "TikTok - Make Your Day"
 
 # Delete by title or by date (YYYY-MM-DD)
-weblocker-del -Title "Instagram"
-wbd -Date "2026-12-27"
+weblocker-del -titles "Instagram", "Tiktok"
+wbd -dates "2026-12-27"
 ```

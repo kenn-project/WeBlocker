@@ -1,4 +1,4 @@
-## MAIN COMMAND: weblocker-start [-Browsers] <chrome,msedge>
+## MAIN COMMAND: weblocker-start [-browsers] <chrome,msedge>
 
 
 ## WHAT IT DOES (translate this to english)

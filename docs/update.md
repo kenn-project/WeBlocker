@@ -1,4 +1,4 @@
-## COMMAND: weblocker-update -TargetTitle "Youtube" -NewTitle "Tiktok"
+## COMMAND: weblocker-update -TargetTitles Youtube,Pinterest -NewTitles Tiktok,Instagram
 
 ## WHAT IT DOES
 * pick only the first switch flag (start left)

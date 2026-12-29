@@ -1,4 +1,4 @@
-## COMMAND: weblocker-get [-All] | [-Title] <"Youtube"> | [-Date] <"YYYY-MM-DD">
+## COMMAND: weblocker-get [-all] | [-titles] <Youtube,Tiktok> | [-dates] <yyyy-MM-dd HH:ss, yyyy-MM-dd>
 
 
 ## WHAT IT DOES?
