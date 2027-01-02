@@ -39,20 +39,17 @@ function start-program {
 }
 
 
+function weblocker-info {
+    Get-ScheduledTask -TaskName $taskname -
+}
+set-alias -Name wbin -value weblocker-info
+
+
 function weblocker-start {
     Start-ScheduledTask -TaskName $taskname
-    Get-ScheduledTask -TaskName $taskname
+    weblocker-info
 }
 set-alias -Name wbs -value weblocker-start
-
-
-function weblocker-teardown {
-    write-host "`nBy Using This Command You Want WeBlocker To Not Active When You Log On" -ForegroundColor Cyan
-    Unregister-ScheduledTask -TaskName $taskname
-    # this one actually optional, i just add it so Unregister-ScheduledTask not alone
-    Import-Module -Name $taskname -Force -DisableNameChecking
-}
-set-alias -Name wbt -value weblocker-teardown
 
 
 function weblocker-restart {

@@ -53,7 +53,8 @@ A lightweight PowerShell 7+ CLI tool that monitors your active browser tabs and 
 | `weblocker-update` | `wbu` | Renames an existing blocked title keyword. | When you made a typo or want to refine a keyword. |
 | `weblocker-del` | `wbd` | Deletes blocked entries by title or creation date. | When you want to unblock a site or clean up old entries. |
 | `weblocker-start` | `wbs` | Starts the watcher loop to close matching browser tabs. | When you want WeBlocker actively guarding your browser. |
-| `weblocker-refresh` | `wbr` | Reloads/refreshes your blocklist state. | When you want to sync the latest changes. |
+| `weblocker-restart` | `wbr` | Restart WeBlocker Without Have To Run init, Start, Unregister, Or Reimport | When you want to sync the latest changes or when you lazy |
+| `weblocker-info` | `wbin` | Let you know current info of WeBlocker | When You Want to know where it sit or status |
 
 ---
 
@@ -79,16 +80,7 @@ wbg -titles "TikTok", "Youtube"
 wbg -dates "2026-12-27", "2026-12-29"
 ```
 
-### 3. Start blocking distracting tabs (`weblocker-start` / `wbs`)
-Pass the browser process names you use (`chrome`, `msedge`, `brave`, `firefox`):
-```powershell
-weblocker-start -browsers chrome,msedge
-# Or using the alias:
-wbs -browsers chrome
-```
-Keep the terminal window open while you work. Whenever an active browser tab matches a title in your blocklist, WeBlocker automatically sends `Ctrl + W` to close it.
-
-### 4. Update or delete a blocked site (`weblocker-update` / `weblocker-del`)
+### 3. Update or delete a blocked site (`weblocker-update` / `weblocker-del`)
 ```powershell
 # Update an existing entry
 weblocker-update -TargetTitle "TikTok" -NewTitle "TikTok - Make Your Day"
@@ -97,10 +89,29 @@ weblocker-update -TargetTitle "TikTok" -NewTitle "TikTok - Make Your Day"
 weblocker-del -titles "Instagram", "Tiktok"
 wbd -dates "2026-12-27"
 ```
-### 5. Init The Program To Windows Registration (`weblocker-init`)
-```powershell
-# Initialize for the first time
-weblocker-init -browsers chrome,msedge
 
-# Start The Program
-Start-ScheduledTask -TaskName
+### 4. Init and Start blocking distracting tabs (`weblocker-init` / `wbi` | `weblocker-start` / `wbs`)
+Pass the browser process names you use (`chrome`, `msedge`, `brave`, `firefox`) then start it:
+```powershell
+# Register WeBlocker So It Activate When You Log On
+weblocker-init -browsers chrome,msedge
+wbi -browsers chrome,brave
+
+# Start It Right Now If You Don't Want To Log Out
+weblocker-start
+wbs
+```
+Keep the terminal window open while you work. Whenever an active browser tab matches a title in your blocklist, WeBlocker automatically sends `Ctrl + W` to close it.
+
+### 5. Restart The Program (`weblocker-restart` | `wbr`)
+```powershell
+# If You're To Lazy To Execute 4 Command Of Unregister, Import, Init And Start
+weblocker-restart
+wbr
+```
+
+### 6. Restart The Program (`weblocker-info` | `wbin`)
+```powershell
+weblocker-info
+wbin
+```
