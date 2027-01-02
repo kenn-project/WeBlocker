@@ -97,3 +97,10 @@ weblocker-update -TargetTitle "TikTok" -NewTitle "TikTok - Make Your Day"
 weblocker-del -titles "Instagram", "Tiktok"
 wbd -dates "2026-12-27"
 ```
+### 5. Init The Program To Windows Registration (`weblocker-init`)
+```powershell
+# Initialize for the first time
+weblocker-init -browsers chrome,msedge
+
+# Start The Program
+Start-ScheduledTask -TaskName

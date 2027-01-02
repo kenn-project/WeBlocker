@@ -7,22 +7,28 @@
     
     Author = 'Moehammad Keanu Alfarel'
 
-    ModuleVersion = '0.2.0'
+    ModuleVersion = '0.2.9'
 
     FunctionsToExport = @(
+        'weblocker-init'
         'weblocker-add',
         'weblocker-del',
         'weblocker-update',
         'weblocker-get',
-        "weblocker-start"
+        "weblocker-start",
+        "weblocker-restart",
+        "weblocker-teardown"
     )
 
     AliasesToExport = @(
+        "wbi",
         "wba",
         "wbd",
         "wbu",
         "wbg",
-        "wbs"
+        "wbs",
+        "wbr",
+        "wbt"
     )
 
     GUID = '01a2a089-69cf-7c13-91af-ccfe9fa63ca1'
@@ -35,12 +41,12 @@
             ProjectUri = 'https://github.com/kenn-project/WeBlocker'
             LicenseUri = 'https://github.com/kenn-project/WeBlocker/blob/simple/LICENSE'
             ReleaseNotes = @'
-v0.2.0 (2026-12-28 - 2026-12-29)
-- Added MIT LICENSE and linked LicenseUri on PowerShell Gallery
-- Changed Some command flag format to all lower for one word flag.
-- Update how `weblocker-start` Match Title So Case Like Block `Youtube` Doesn't Block `Youtube Music`
-- Set `created_at` colum format from `yyyy-MM-dd` to `yyyy-MM-dd HH:mm:ss`
-- Set new documentation for every command
+v0.4.0 (2027-01-02)
+- Added weblocker-init command so it start automaticly when you log on.
+- Added start-program to replace old weblocker-start
+- Changed weblocker-start to just call Start-ScheduledTask and Get-ScheduledTask
+- Added weblocker-restart to Unregister, Reimport, Reinit, and Restart the WeBlocker
+- Added weblocker-teardown to call Unregister-ScheduledTask and Import-Module
 '@
         }
     }

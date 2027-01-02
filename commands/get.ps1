@@ -16,9 +16,9 @@ function weblocker-get {
     }
 
     $moduleRoot = Split-Path -Path $PSScriptRoot -Parent
-    . (Join-Path $moduleRoot 'Storage.ps1')
+    . (Join-Path $moduleRoot '.\helper\storage.ps1')
     Create-Title-Storage
-    Write-Verbose "Connected To Storage Helper File At '$(Join-Path $moduleRoot 'Storage.ps1')'"
+    Write-Verbose "Connected To Storage Helper File At '$(Join-Path $moduleRoot '.\helper\storage.ps1')'"
 
     $Results = Import-Csv -Path $script:StorageTitlePath
     Write-Verbose "Imported All Rows From '$script:StorageTitlePath'"

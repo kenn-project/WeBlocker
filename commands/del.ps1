@@ -14,9 +14,9 @@ function weblocker-del {
     }
 
     $moduleRoot = Split-Path -Path $PSScriptRoot -Parent
-    . (Join-Path $moduleRoot 'Storage.ps1')
+    . (Join-Path $moduleRoot '.\helper\storage.ps1')
     Create-Title-Storage
-    Write-Verbose "Connected To Storage Helper File '$(Join-Path $moduleRoot 'Storage.ps1')'"
+    Write-Verbose "Connected To Storage Helper File '$(Join-Path $moduleRoot '.\helper\storage.ps1')'"
 
     $AllRows = @(import-csv -Path $script:StorageTitlePath)
     $BeforeDelete = $AllRows.Count

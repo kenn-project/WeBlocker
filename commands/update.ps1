@@ -14,15 +14,15 @@ function weblocker-update {
     Write-Verbose "Checked TargetTitles And NewTitles Length"
 
     $moduleRoot = Split-Path -Path $PSScriptRoot -Parent
-    . (Join-Path $moduleRoot 'Storage.ps1')
+    . (Join-Path $moduleRoot 'storage.ps1')
     Create-Title-Storage
-    Write-Verbose "Connected To Storage Helper File '$(Join-Path $moduleRoot 'Storage.ps1')'"
+    Write-Verbose "Connected To Storage Helper File '$(Join-Path $moduleRoot '.\helper\storage.ps1')'"
 
     $StorageData = @(Import-Csv -Path $script:StorageTitlePath).title
     $CurrentDate = Get-Date -Format "yyyy-MM-dd"
     $UpdatedCount = 0
     Write-Verbose "Imported All Rows From $script:StorageTitlePath`n"
-
+    
     foreach ($Row in $StorageData) {
         for ($index = 0 ; $index -lt $TargetTitlesCount ; $index++) {
             if ($Row.title -eq $TargetTitles[$index]) {

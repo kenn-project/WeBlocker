@@ -2,6 +2,12 @@
 
 All notable changes to **WeBlocker** will be documented in this file.
 
+## - 2027-01-01
+### Added
+- Added weblocker-init command so it start automaticly when you log on.
+
+---
+
 ## - 2026-12-29
 ### Changed
 - Some command flag format to all lower for one word flag.

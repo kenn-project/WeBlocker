@@ -5,13 +5,13 @@ function weblocker-add {
     )
 
     $moduleRoot = Split-Path -Path $PSScriptRoot -Parent
-    . (Join-Path $moduleRoot 'Storage.ps1')
+    . (Join-Path $moduleRoot '.\helper\storage.ps1')
     Create-Title-Storage
-    Write-Verbose "Connected To Storage Helper File '$(Join-Path $moduleRoot 'Storage.ps1')'"
+    Write-Verbose "Connected To Storage Helper File At '$(Join-Path $moduleRoot '.\helper\storage.ps1')'"
 
     foreach ($Title in $titles) {
         $DuplicateItems = (Import-Csv -Path $script:StorageTitlePath).title | Where-Object { $_ -eq $Title }
-        Write-Verbose "Imported All Duplicate Item From '$script:StorageTitlePath'"
+        Write-Verbose "Imported All Duplicate Items From '$script:StorageTitlePath'"
 
         if ($DuplicateItems.Count -gt 0) {
             Write-Host "`nWARNING: You Already Add '$Title' Title To The '$script:StorageTitlePath'." -ForegroundColor DarkYellow

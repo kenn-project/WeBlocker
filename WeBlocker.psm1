@@ -6,10 +6,14 @@ foreach ($file in $commandFiles) {
 }
 
 # Connect to storage
-. (Join-Path $PSScriptRoot 'Storage.ps1')
+. (Join-Path $PSScriptRoot '.\helper\storage.ps1')
 
 # Export All Command Function
+Export-ModuleMember -Function weblocker-init -Alias wbi
 Export-ModuleMember -Function weblocker-start -Alias wbs
+Export-ModuleMember -Function weblocker-restart -Alias wbr
+Export-ModuleMember -Function weblocker-teardown -Alias wbt
+
 Export-ModuleMember -Function weblocker-update -Alias wbu
 Export-ModuleMember -Function weblocker-get -Alias wbg
 Export-ModuleMember -Function weblocker-del -Alias wbd
